@@ -1,5 +1,6 @@
 import { PrismaClient, UnitType } from '@prisma/client';
 import { randomUUID } from 'node:crypto';
+import * as bcrypt from 'bcrypt';
 
 const prisma = new PrismaClient();
 
@@ -170,6 +171,24 @@ async function main() {
     },
   });
   console.log('  ✅ Business config seeded');
+
+  // Seed default admin user
+  const adminRole = await prisma.role.findUnique({ where: { name: 'Admin' } });
+  if (adminRole) {
+    const hashedPassword = await bcrypt.hash('admin123', 12);
+    await prisma.user.upsert({
+      where: { email: 'admin@inventario.com' },
+      update: {},
+      create: {
+        name: 'Admin',
+        email: 'admin@inventario.com',
+        password: hashedPassword,
+        roleId: adminRole.id,
+        active: true,
+      },
+    });
+    console.log('  ✅ Admin user seeded (admin@inventario.com)');
+  }
 
   console.log('🎉 Seeding complete!');
 }

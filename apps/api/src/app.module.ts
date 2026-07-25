@@ -8,6 +8,11 @@ import { PrismaModule } from './prisma/prisma.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { UsersModule } from './modules/users/users.module.js';
 import { RolesModule } from './modules/roles/roles.module.js';
+import { CategoriesModule } from './modules/categories/categories.module.js';
+import { BrandsModule } from './modules/brands/brands.module.js';
+import { SuppliersModule } from './modules/suppliers/suppliers.module.js';
+import { ClientsModule } from './modules/clients/clients.module.js';
+import { UnitsModule } from './modules/units/units.module.js';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
 import { RolesGuard } from './common/guards/roles.guard.js';
 import { RateLimitGuard } from './common/guards/rate-limit.guard.js';
@@ -23,6 +28,11 @@ import { PrismaExceptionFilter } from './common/filters/prisma-exception.filter.
     AuthModule,
     UsersModule,
     RolesModule,
+    CategoriesModule,
+    BrandsModule,
+    SuppliersModule,
+    ClientsModule,
+    UnitsModule,
   ],
   controllers: [AppController],
   providers: [

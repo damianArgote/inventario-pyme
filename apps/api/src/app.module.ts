@@ -13,6 +13,8 @@ import { BrandsModule } from './modules/brands/brands.module.js';
 import { SuppliersModule } from './modules/suppliers/suppliers.module.js';
 import { ClientsModule } from './modules/clients/clients.module.js';
 import { UnitsModule } from './modules/units/units.module.js';
+import { StorageModule } from './modules/storage/storage.module.js';
+import { ProductsModule } from './modules/products/products.module.js';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
 import { RolesGuard } from './common/guards/roles.guard.js';
 import { RateLimitGuard } from './common/guards/rate-limit.guard.js';
@@ -33,6 +35,8 @@ import { PrismaExceptionFilter } from './common/filters/prisma-exception.filter.
     SuppliersModule,
     ClientsModule,
     UnitsModule,
+    StorageModule,
+    ProductsModule,
   ],
   controllers: [AppController],
   providers: [

@@ -15,6 +15,10 @@ import { ClientsModule } from './modules/clients/clients.module.js';
 import { UnitsModule } from './modules/units/units.module.js';
 import { StorageModule } from './modules/storage/storage.module.js';
 import { ProductsModule } from './modules/products/products.module.js';
+import { PurchasesModule } from './modules/purchases/purchases.module.js';
+import { SalesModule } from './modules/sales/sales.module.js';
+import { InventoryModule } from './modules/inventory/inventory.module.js';
+import { ReturnsModule } from './modules/returns/returns.module.js';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
 import { RolesGuard } from './common/guards/roles.guard.js';
 import { RateLimitGuard } from './common/guards/rate-limit.guard.js';
@@ -37,6 +41,10 @@ import { PrismaExceptionFilter } from './common/filters/prisma-exception.filter.
     UnitsModule,
     StorageModule,
     ProductsModule,
+    PurchasesModule,
+    SalesModule,
+    InventoryModule,
+    ReturnsModule,
   ],
   controllers: [AppController],
   providers: [

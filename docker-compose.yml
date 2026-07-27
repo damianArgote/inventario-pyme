@@ -42,6 +42,49 @@ services:
     volumes:
       - miniodata:/data
 
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: inv-pymes-api
+    ports:
+      - '3001:3001'
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/inventario_pymes
+      JWT_SECRET: change-me-to-random-32-chars-minimum
+      JWT_REFRESH_SECRET: change-me-to-random-32-chars-minimum
+      JWT_ACCESS_EXPIRY: 15m
+      JWT_REFRESH_EXPIRY: 7d
+      R2_ENDPOINT: http://minio:9000
+      R2_ACCESS_KEY: minioadmin
+      R2_SECRET_KEY: minioadmin
+      R2_BUCKET: inventario-pymes
+      R2_PUBLIC_URL: http://minio:9000/inventario-pymes
+      REDIS_URL: redis://redis:6379
+      API_PORT: 3001
+      API_URL: http://localhost:3001
+      CORS_ORIGIN: http://localhost:3000
+      NODE_ENV: production
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_started
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: inv-pymes-web
+    ports:
+      - '3000:3000'
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:3001
+    depends_on:
+      - api
+
 volumes:
   pgdata:
   redisdata:

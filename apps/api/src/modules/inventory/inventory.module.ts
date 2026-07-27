@@ -1,8 +1,11 @@
 import { Module } from '@nestjs/common';
+import { InventoryController } from './inventory.controller.js';
+import { InventoryService } from './inventory.service.js';
+import { InventoryRepository } from './repositories/inventory.repository.js';
 
 @Module({
-  imports: [],
-  controllers: [],
-  providers: [],
+  controllers: [InventoryController],
+  providers: [InventoryService, InventoryRepository],
+  exports: [InventoryService],
 })
 export class InventoryModule {}

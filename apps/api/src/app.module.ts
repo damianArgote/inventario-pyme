@@ -22,6 +22,8 @@ import { ReturnsModule } from './modules/returns/returns.module.js';
 import { ConfigModule as BusinessConfigModule } from './modules/config/config.module.js';
 import { AuditModule } from './modules/audit/audit.module.js';
 import { NotificationsModule } from './modules/notifications/notifications.module.js';
+import { DashboardModule } from './modules/dashboard/dashboard.module.js';
+import { ReportsModule } from './modules/reports/reports.module.js';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
 import { RolesGuard } from './common/guards/roles.guard.js';
 import { RateLimitGuard } from './common/guards/rate-limit.guard.js';
@@ -51,6 +53,8 @@ import { PrismaExceptionFilter } from './common/filters/prisma-exception.filter.
     BusinessConfigModule,
     AuditModule,
     NotificationsModule,
+    DashboardModule,
+    ReportsModule,
   ],
   controllers: [AppController],
   providers: [
